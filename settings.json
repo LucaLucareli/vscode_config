@@ -1,0 +1,330 @@
+{
+    // --- Configurações de Comportamento ---
+    "vim.leader": "<space>",
+    "vim.easymotion": true,
+    "vim.incsearch": true,
+    "vim.useSystemClipboard": true,
+    "vim.hlsearch": true,
+    "vim.timeout": 500,
+    "vim.smartRelativeLine": true,
+    "explorer.confirmDelete": false,
+    "editor.lineNumbers": "relative",
+    "vim.sneak": true,
+    "vim.handleKeys": {
+        "<Tab>": true,
+        "<S-Tab>": true,
+        "<C-d>": true // Garante que o Ctrl+D continue funcionando para scroll
+    },
+    // --- MODO NORMAL (Editor de Texto) ---
+    "vim.normalModeKeyBindingsNonRecursive": [
+        // LSP: Go to Definition
+        {
+            "before": [
+                "g",
+                "d"
+            ],
+            "commands": [
+                "editor.action.revealDefinition"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "g",
+                "g"
+            ],
+            "commands": [
+                // Abre uma nova aba de terminal na área de edição de arquivos
+                "workbench.action.createTerminalEditor",
+                {
+                    // Envia o comando lazygit + Enter para essa nova aba
+                    "command": "workbench.action.terminal.sendSequence",
+                    "args": {
+                        "text": "lazygit\u000d"
+                    }
+                }
+            ]
+        },
+        // LSP: View References (Tipo o Telescope gr)
+        {
+            "before": [
+                "g",
+                "r"
+            ],
+            "after": [],
+            "commands": [
+                "editor.action.goToReferences"
+            ]
+        },
+        // LSP: Hover / Type Info (Shift + K)
+        {
+            "before": [
+                "K"
+            ],
+            "after": [],
+            "commands": [
+                "editor.action.showHover"
+            ]
+        },
+        // LSP: Rename (Tipo o <leader>rn do Lvim)
+        {
+            "before": [
+                "<leader>",
+                "r",
+                "n"
+            ],
+            "commands": [
+                "editor.action.rename"
+            ]
+        },
+        // LSP: Code Actions (Tipo o <leader>ca)
+        {
+            "before": [
+                "<leader>",
+                "c",
+                "a"
+            ],
+            "commands": [
+                "editor.action.quickFix"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "f",
+                "f"
+            ],
+            "commands": [
+                "workbench.action.quickOpen"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "f",
+                "t"
+            ],
+            "commands": [
+                "workbench.action.findInFiles"
+            ] // Live Grep
+        },
+        {
+            "before": [
+                "<leader>",
+                "b",
+                "b"
+            ],
+            "commands": [
+                "workbench.action.showAllEditors"
+            ] // Buffers
+        },
+        {
+            "before": [
+                "<leader>",
+                "f",
+                "p"
+            ],
+            "commands": [
+                "workbench.action.showCommands"
+            ] // Project commands / Command Palette
+        },
+        {
+            "before": [
+                "<leader>",
+                "e"
+            ],
+            "commands": [
+                "workbench.action.toggleSidebarVisibility"
+            ] // Alternar Explorer (NvimTree)
+        },
+        {
+            "before": [
+                "<C-h>"
+            ],
+            "commands": [
+                "workbench.action.navigateLeft"
+            ]
+        },
+        {
+            "before": [
+                "<C-j>"
+            ],
+            "commands": [
+                "workbench.action.navigateDown"
+            ]
+        },
+        {
+            "before": [
+                "<C-k>"
+            ],
+            "commands": [
+                "workbench.action.navigateUp"
+            ]
+        },
+        {
+            "before": [
+                "<C-l>"
+            ],
+            "commands": [
+                "workbench.action.navigateRight"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "w"
+            ],
+            "commands": [
+                "workbench.action.files.save"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "q"
+            ],
+            "commands": [
+                "workbench.action.closeActiveEditor"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "x"
+            ],
+            "commands": [
+                "workbench.action.files.save",
+                "workbench.action.closeActiveEditor"
+            ]
+        },
+        {
+            "before": [
+                "<Tab>"
+            ],
+            "commands": [
+                "workbench.action.nextEditor"
+            ]
+        },
+        {
+            "before": [
+                "<S-Tab>"
+            ],
+            "commands": [
+                "workbench.action.previousEditor"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "/"
+            ],
+            "commands": [
+                "editor.action.commentLine"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "b",
+                "l"
+            ],
+            "commands": [
+                "workbench.action.closeEditorsToTheRight"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "b",
+                "h"
+            ],
+            "commands": [
+                "workbench.action.closeEditorsToTheLeft"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "b",
+                "o"
+            ],
+            "commands": [
+                "workbench.action.closeOtherEditors"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "l"
+            ],
+            "commands": [
+                "workbench.action.gotoLine"
+            ]
+        },
+        // Buscar Arquivos (Estilo Telescope find_files)
+        {
+            "before": [
+                "<leader>",
+                "s",
+                "f"
+            ],
+            "commands": [
+                "workbench.action.quickOpen"
+            ]
+        },
+        // Buscar Texto em todos os arquivos (Estilo Telescope live_grep)
+        {
+            "before": [
+                "<leader>",
+                "s",
+                "t"
+            ],
+            "commands": [
+                "workbench.action.findInFiles"
+            ]
+        },
+        // BÔNUS: Buscar símbolos no arquivo (Estilo Telescope document_symbols)
+        {
+            "before": [
+                "<leader>",
+                "s",
+                "s"
+            ],
+            "commands": [
+                "workshop.action.showAllSymbols"
+            ]
+        },
+    ],
+    "vim.visualModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "<leader>",
+                "/"
+            ],
+            "commands": [
+                "editor.action.commentLine"
+            ]
+        },
+        {
+            "before": [
+                ":"
+            ],
+            "commands": [
+                "workbench.action.gotoLine"
+            ]
+        },
+    ],
+    "workbench.colorTheme": "Tokyo Night",
+    "editor.scrollbar.vertical": "hidden",
+    "workbench.layoutControl.enabled": false,
+    "editor.minimap.enabled": false,
+    "editor.fontFamily": "FiraCode Nerd Font Mono",
+    "editor.fontLigatures": true,
+    "breadcrumbs.enabled": false,
+    "editor.renderWhitespace": "none",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.smoothScrolling": true,
+    "workbench.list.smoothScrolling": true,
+    "workbench.statusBar.visible": true,
+    "remote.autoForwardPortsSource": "hybrid"
+}
