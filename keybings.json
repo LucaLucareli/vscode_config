@@ -1,0 +1,55 @@
+[
+    // --- NAVEGAÇÃO ENTRE TELAS (ALT + SETAS) ---
+    {
+        "key": "alt+right",
+        "command": "workbench.action.focusNextPart"
+    },
+    {
+        "key": "alt+left",
+        "command": "workbench.action.focusPreviousPart"
+    },
+    {
+        "key": "alt+up",
+        "command": "workbench.action.focusPreviousPart"
+    },
+    {
+        "key": "alt+down",
+        "command": "workbench.action.focusNextPart"
+    },
+    // --- COMANDOS DA ÁRVORE (SÓ FUNCIONAM NO EXPLORER) ---
+    // Criar Arquivo (a)
+    {
+        "key": "a",
+        "command": "explorer.newFile",
+        "when": "explorerViewletFocus && !inputFocus"
+    },
+    // Criar Pasta (Shift + a)
+    {
+        "key": "shift+a",
+        "command": "explorer.newFolder",
+        "when": "explorerViewletFocus && !inputFocus"
+    },
+    // Renomear (r)
+    {
+        "key": "r",
+        "command": "renameFile",
+        "when": "explorerViewletFocus && !inputFocus"
+    },
+    // Deletar (d)
+    {
+        "key": "d",
+        "command": "deleteFile",
+        "when": "explorerViewletFocus && !inputFocus"
+    },
+    // Recortar e Colar (x e p)
+    {
+        "key": "x",
+        "command": "filesExplorer.cut",
+        "when": "explorerViewletFocus && !inputFocus"
+    },
+    {
+        "key": "p",
+        "command": "filesExplorer.paste",
+        "when": "explorerViewletFocus && !inputFocus"
+    }
+]
