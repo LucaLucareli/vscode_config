@@ -326,5 +326,10 @@
     "editor.smoothScrolling": true,
     "workbench.list.smoothScrolling": true,
     "workbench.statusBar.visible": true,
-    "remote.autoForwardPortsSource": "hybrid"
+    "remote.autoForwardPortsSource": "hybrid",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "eslint.format.enable": true
 }
